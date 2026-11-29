@@ -12,14 +12,22 @@ end
 /*INIT*/
 parse arg /*from commandline*/ dayone csvfile leavefile
 
-/*csvFile = 'assigned.csv'  */
-/*dayone= '26/10/2026'*/
+/*commandline arguments*/
+/* dayone    in form of  26/10/2026 */
+/* csvFile   assigned file from optima tab delimited*/
+/* leavefile leave download from opitma  tab delimited  */ 
 
+if translate(dayone) = 'HELP' then do
+    say 'Usage: rexx r1.rexx DAYONE dd/mm/yyyy ASSIGNMENTS_FILE tabdelim LEAVE_FILE tabdelim'
+    exit 0
+end
 
+ASSIGNED_FILE:
 lineNumber = 0
 rostercount = 0
 rosterkeys. = ''
 roster. = ''
+
 
 do while lines(csvFile) > 0
     csvLine = linein(csvFile)
@@ -71,6 +79,7 @@ roster.0=rostercount
 
 call stream csvFile, 'C', 'CLOSE'
 say "lines " lineNumber
+ASSIGNED_FILE_END:
 
 
 do i = 1 to rosterCount
@@ -110,29 +119,30 @@ do while  lines(leavefile) > 0
     /**/  
     do dy = leave_day1 while dy <=leave_day2
         if dy >= 1 & dy <= 70 then do
-            roster.shortname.dy = 'leave'
-            say "roster["||shortname||","||dy||"] = leave;"
+            roster.shortname.dy = 'l'
+            say "roster["||shortname||","||dy||"] = l;"
         end
     end
-
-
-
-
-
 
 end
 
 call stream leavefile, 'C', 'CLOSE'
 
 PRINTDOCS:
+all_constraints = ''
 say "docs"
 do i = 1 to roster.0
     doc= rosterKeys.i
     do day = 1 to  70
-        if roster.doc.day = '' then 
-            say doc||" "||day||" "||"o"
-        else
-            say doc||" "||day||" "||roster.doc.day
+        if roster.doc.day = '' then do
+            say "constraint roster["||doc||","||day||",o] = 1;"
+            all_constraints = all_constraints || "constraint roster["||doc||","||day||",o] = 1;"|| "0A"x
+        end
+        
+        else do
+            say "constraint roster["||doc||","||day||","roster.doc.day||"] = 1;"
+            all_constraints = all_constraints || "constraint roster["||doc||","||day||","roster.doc.day||"] = 1;"|| "0A"x   
+        end
     end
 end /*PRINTDOCS*/
 
@@ -147,10 +157,29 @@ do i = 1 to roster.0
     else
         enum = enum || doc || "};"
 end 
-say enum
-SHIFTS:
-say "enum shifts = {a, c, p, o, apo, ao, po,ua,ua,u};"
+enum_docs = enum
 
+BUILD_SIC:
+sic = ""
+do i = 1 to roster.0
+    sic = sic || "constraint set_SIC(" || rosterKeys.i || ",0,3, 0,3, 0,3);" || "0A"x
+end
+say sic
+
+PRINT_FROM_TEMPLATE:
+file="roster.tpl"
+call stream file, "C", "OPEN READ"
+text = charin(file, 1, chars(file))
+call stream file, "C", "CLOSE"
+
+text=changestr("@enum_docs@",text,enum_docs)
+text=changestr("@sic_docs@",text,sic)
+text=changestr("@constraint_roster@",text,all_constraints)
+
+outfile="roster_from_template.mzn"
+call stream outfile, "C", "OPEN WRITE REPLACE"
+call charout outfile, text
+call stream outfile, "C", "CLOSE"
 
 
 exit /*program   deeed*/
@@ -213,4 +242,5 @@ dateDiff: procedure
     startDays = date('B', fixdate(startDate), 'S')
     endDays = date('B', fixdate(endDate), 'S')
     return endDays - startDays
+
 

@@ -14,7 +14,7 @@ end
 headerLine = linein(leaveFile)
 remaining = headerLine
 column = 0
-do while remaining <>''
+do while remaining = ''
 	column = column + 1
 	parse var remaining field (tab) remaining
 	fieldName = translate(strip(field))
