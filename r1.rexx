@@ -97,8 +97,7 @@ do i = 1 to rosterCount
 end
 
 
-
-/*process leavefile*/
+PROCESS_LEAVE_FILE:
 discard_header = linein(leavefile)
 do while  lines(leavefile) > 0
     leaveLine = linein(leavefile)
@@ -160,11 +159,11 @@ end
 enum_docs = enum
 
 BUILD_SIC:
-sic = ""
+sic_docs = ""
 do i = 1 to roster.0
-    sic = sic || "constraint set_SIC(" || rosterKeys.i || ",0,3, 0,3, 0,3);" || "0A"x
+        sic_docs = sic_docs || "constraint set_SIC(" || rosterKeys.i || ",0,3, 0,3, 0,3);" || "0A"x
 end
-say sic
+say sic_docs
 
 PRINT_FROM_TEMPLATE:
 file="roster.tpl"
@@ -173,7 +172,7 @@ text = charin(file, 1, chars(file))
 call stream file, "C", "CLOSE"
 
 text=changestr("@enum_docs@",text,enum_docs)
-text=changestr("@sic_docs@",text,sic)
+text=changestr("@sic_docs@",text,sic_docs)
 text=changestr("@constraint_roster@",text,all_constraints)
 
 outfile="roster_from_template.mzn"
@@ -182,7 +181,7 @@ call charout outfile, text
 call stream outfile, "C", "CLOSE"
 
 
-exit /*program   deeed*/
+EXIT/*program*/
 
 
 
@@ -228,7 +227,10 @@ translateShift: procedure
         when shift = 'AP 0000-2359' then return 'o'
         when shift = 'AA 0800-1800' then return 'ao'
         when shift = 'UP 1900-2400' then return 'ao'
-        otherwise return "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN"
+        otherwise do
+            say "ERROR: Unknown shift mapping: [" || shift || "]"
+            exit 1
+        end
     end
 
 fixdate: procedure
