@@ -1,5 +1,5 @@
 int: DAYS = 70 ; 
-enum shifts =   {o,a,p,c,l,s,i,erl,al,cl,lsl,mat,pat,lwop,sab,phnw,apo ,x ,oc,u,ua,up,ap,ao,po,co,apoc,aco}; 
+enum shifts =   {o,a,p,c,l,s,i,perl,al,cl,lsl,mat,pat,lwop,sab,phnw,apo ,x ,oc,u,ua,up,ap,ao,po,co,apoc,aco}; 
 
 enum docs ={hlauren,blee,gnathan,tbridga,lbridgf,dbui,rprimro,avarma,skapita,jlim,ccobela,kvu,lsmith,ssurka,kmoussa,gmele,xhoo,dlowman,mchong,mlew,bmccart,lclarke,ewoodwa,yperera,awallac,parcher,cknight,jchan,mlynch,rmarson,dhezeki,aroseng,lward};
 

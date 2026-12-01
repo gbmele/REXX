@@ -180,6 +180,14 @@ call stream outfile, "C", "OPEN WRITE REPLACE"
 call charout outfile, text
 call stream outfile, "C", "CLOSE"
 
+OPTIMA_ORDER:
+docs_optima_order. = 0 
+do i = 1 to roster.0
+    doc= rosterKeys.i
+    say i||doc
+end i
+
+
 
 EXIT/*program*/
 
