@@ -231,7 +231,7 @@ translateShift: procedure
         when shift = 'AA stuff' then return 'ao'
         when shift = 'PP stuff' then return 'po'
         when shift = 'UA stuff' then return 'po'
-        when shift = 'UP stuff' then return 'ao'
+        when shift = 'UP 1900-2400' then return 'ao'
         when shift = 'AP 0000-2359' then return 'o'
         when shift = 'AA 0800-1800' then return 'ao'
         when shift = 'UP 1900-2400' then return 'ao'
