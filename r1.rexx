@@ -22,6 +22,10 @@ if translate(dayone) = 'HELP' then do
     exit 0
 end
 
+CALL ASSIGNED_FILE
+
+
+
 ASSIGNED_FILE:
 lineNumber = 0
 rostercount = 0
@@ -76,7 +80,6 @@ do while lines(csvFile) > 0
 end
 roster.0=rostercount
 
-
 call stream csvFile, 'C', 'CLOSE'
 say "lines " lineNumber
 ASSIGNED_FILE_END:
@@ -96,7 +99,7 @@ do i = 1 to rosterCount
     end    
 end
 
-
+PROCESS_LEAVE_FILE:
 PROCESS_LEAVE_FILE:
 discard_header = linein(leavefile)
 do while  lines(leavefile) > 0
@@ -181,12 +184,6 @@ call charout outfile, text
 call stream outfile, "C", "CLOSE"
 
 OPTIMA_ORDER:
-docs_optima_order. = 0 
-do i = 1 to roster.0
-    doc= rosterKeys.i
-    say i||doc
-end i
-
 
 
 EXIT/*program*/
