@@ -100,7 +100,6 @@ do i = 1 to rosterCount
 end
 
 PROCESS_LEAVE_FILE:
-PROCESS_LEAVE_FILE:
 discard_header = linein(leavefile)
 do while  lines(leavefile) > 0
     leaveLine = linein(leavefile)
