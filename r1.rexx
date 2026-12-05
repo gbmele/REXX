@@ -182,8 +182,11 @@ call stream outfile, "C", "OPEN WRITE REPLACE"
 call charout outfile, text
 call stream outfile, "C", "CLOSE"
 
-OPTIMA_ORDER:
 
+do i = 1 to roster.0
+    doc = rosterkeys.i
+    say roster.doc 'num ' i
+end
 
 EXIT/*program*/
 
