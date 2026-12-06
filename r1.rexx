@@ -10,7 +10,7 @@ do i = 1 to 10 by 2
 end
 
 /*INIT*/
-parse arg /*from commandline*/ dayone csvfile leavefile
+parse arg /*from commandline*/ dayone daylast csvfile leavefile
 
 /*commandline arguments*/
 /* dayone    in form of  26/10/2026 */
@@ -18,13 +18,11 @@ parse arg /*from commandline*/ dayone csvfile leavefile
 /* leavefile leave download from opitma  tab delimited  */ 
 
 if translate(dayone) = 'HELP' then do
-    say 'Usage: rexx r1.rexx DAYONE dd/mm/yyyy ASSIGNMENTS_FILE tabdelim LEAVE_FILE tabdelim'
+    say 'Usage: rexx r1.rexx DAYONE dd/mm/yyyy last day dd/mm/yyyy ASSIGNMENTS_FILE tabdelim LEAVE_FILE tabdelim'
     exit 0
 end
 
-CALL ASSIGNED_FILE
-
-
+ROSTERDAYS = datediff(dayone, daylast) + 1
 
 ASSIGNED_FILE:
 lineNumber = 0
@@ -88,7 +86,7 @@ ASSIGNED_FILE_END:
 do i = 1 to rosterCount
     doc = rosterKeys.i
     say doc '->' roster.doc
-    do day = 1 to 70
+    do day = 1 to ROSTERDAYS
             if roster.doc.day = '' then do
                     say "roster["||doc||","||day||"] = o;"
       end
@@ -134,7 +132,7 @@ all_constraints = ''
 say "docs"
 do i = 1 to roster.0
     doc= rosterKeys.i
-    do day = 1 to  70
+    do day = 1 to  ROSTERDAYS   
         if roster.doc.day = '' then do
             say "constraint roster["||doc||","||day||",o] = 1;"
             all_constraints = all_constraints || "constraint roster["||doc||","||day||",o] = 1;"|| "0A"x
@@ -176,6 +174,7 @@ call stream file, "C", "CLOSE"
 text=changestr("@enum_docs@",text,enum_docs)
 text=changestr("@sic_docs@",text,sic_docs)
 text=changestr("@constraint_roster@",text,all_constraints)
+text=changestr("@rosterdays@",text,ROSTERDAYS)
 
 outfile="roster_from_template.mzn"
 call stream outfile, "C", "OPEN WRITE REPLACE"
@@ -188,11 +187,11 @@ EXCEL_OUTPUT: /*doc,shift,shift,shift,shift*/
 do i = 1 to roster.0
     doc = rosterkeys.i
     ret = doc || ","
-    do day = 1 to 70
+    do day = 1 to ROSTERDAYS
         sh = roster.doc.day
         if sh = '' then sh = 'o'
         ret = ret || sh
-        if day < 70 then ret = ret || ","
+        if day < ROSTERDAYS then ret = ret || ","
     end
     say ret
 end
@@ -201,7 +200,8 @@ EXIT /*program*/
 
 
 
-/*FUNCTIONS FUNCTIONS */
+PROCEDURES:
+
 
 translateShift: procedure
     parse arg shift

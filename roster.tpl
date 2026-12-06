@@ -5,7 +5,7 @@ include "ALLOCATIONS_MH.mzn" ;
 %include "ALLOCATIONS_SIC.mzn"; 
 
 
-int: DAYS = 70 ; 
+int: DAYS = @rosterdays@ ; 
 enum shifts =   {o,a,p,c,l,s,i,perl,al,cl,lsl,mat,pat,lwop,sab,phnw,apo ,x ,oc,u,ua,up,ap,ao,po,co,apoc,aco}; 
 
 @enum_docs@
