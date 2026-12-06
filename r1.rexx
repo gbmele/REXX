@@ -6,7 +6,7 @@ say "well done "
 say "that seemed easy enough"
 
 do i = 1 to 10 by 2
-    say "x" sp i tab tab i*2
+    say "x" sp i tab tab i*2   
 end
 
 /*INIT*/
@@ -21,6 +21,9 @@ if translate(dayone) = 'HELP' then do
     say 'Usage: rexx r1.rexx DAYONE dd/mm/yyyy last day dd/mm/yyyy ASSIGNMENTS_FILE tabdelim LEAVE_FILE tabdelim'
     exit 0
 end
+
+call validateDate dayone, 'start date'
+call validateDate daylast, 'end date'
 
 ROSTERDAYS = datediff(dayone, daylast) + 1
 
@@ -254,6 +257,8 @@ fixdate: procedure
     inputDate = strip(inputDate)
     parse var inputDate day '/' month '/' year
     return year || right('0' || month, 2, '0') || right('0' || day, 2, '0')
+
+
 
 dateDiff: procedure
     parse arg startDate, endDate
