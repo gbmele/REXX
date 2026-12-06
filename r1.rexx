@@ -183,12 +183,21 @@ call charout outfile, text
 call stream outfile, "C", "CLOSE"
 
 
+
+EXCEL_OUTPUT: /*doc,shift,shift,shift,shift*/
 do i = 1 to roster.0
     doc = rosterkeys.i
-    say roster.doc 'num ' i
+    ret = doc || ","
+    do day = 1 to 70
+        sh = roster.doc.day
+        if sh = '' then sh = 'o'
+        ret = ret || sh
+        if day < 70 then ret = ret || ","
+    end
+    say ret
 end
 
-EXIT/*program*/
+EXIT /*program*/
 
 
 
