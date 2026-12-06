@@ -257,7 +257,9 @@ fixdate: procedure
     inputDate = strip(inputDate)
     parse var inputDate day '/' month '/' year
     return year || right('0' || month, 2, '0') || right('0' || day, 2, '0')
-
+ 
+ 
+ /*ddd*/
 
 
 dateDiff: procedure
