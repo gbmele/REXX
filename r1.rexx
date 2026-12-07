@@ -21,11 +21,17 @@ if translate(dayone) = 'HELP' then do
     say 'Usage: rexx r1.rexx DAYONE dd/mm/yyyy last day dd/mm/yyyy ASSIGNMENTS_FILE tabdelim LEAVE_FILE tabdelim'
     exit 0
 end
-
+/*
 call validateDate dayone, 'start date'
 call validateDate daylast, 'end date'
+*/
+
 
 ROSTERDAYS = datediff(dayone, daylast) + 1
+
+prefix = substr(csvfile,1,6)
+
+
 
 ASSIGNED_FILE:
 lineNumber = 0
@@ -179,7 +185,7 @@ text=changestr("@sic_docs@",text,sic_docs)
 text=changestr("@constraint_roster@",text,all_constraints)
 text=changestr("@rosterdays@",text,ROSTERDAYS)
 
-outfile="roster_from_template.mzn"
+outfile=prefix || "roster_from_template.mzn"
 call stream outfile, "C", "OPEN WRITE REPLACE"
 call charout outfile, text
 call stream outfile, "C", "CLOSE"
