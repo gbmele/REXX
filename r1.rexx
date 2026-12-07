@@ -243,7 +243,7 @@ translateShift: procedure
         when shift = 'PP 1400-2400' then return 'po'
         when shift = 'UA 0800-1100' then return 'po'
         when shift = 'UP 1900-2400' then return 'ao'
-        when shift = 'AP 0000-2359' then return 'o'
+        when shift = 'AP 0000-2359' then return 'apo'
         when shift = 'AA 0800-1800' then return 'ao'
         when shift = 'UP 1900-2400' then return 'ao'
         otherwise do
