@@ -126,7 +126,7 @@ do while  lines(leavefile) > 0
      say shortname " " leave_day1 " " leave_day2
     /**/  
     do dy = leave_day1 while dy <=leave_day2
-        if dy >= 1 & dy <= 70 then do
+        if dy >= 1 & dy <= ROSTERDAYS then do
             roster.shortname.dy = 'l'
             say "roster["||shortname||","||dy||"] = l;"
         end
