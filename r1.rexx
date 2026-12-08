@@ -243,7 +243,7 @@ translateShift: procedure
         when shift = 'MH 0800-1700' then return 'a'
         when shift = 'OnCall' then return 'p'
         when shift = '0000-0800 OC CAT2' then return 'p'
-        when shift = 'U 0000-2359' then return 'o'
+        when shift = 'U 0000-2359' then return 'u'
         when shift = 'AP stuff' then return 'apo'
         when shift = 'AA stuff' then return 'ao'
         when shift = 'PP 1400-2400' then return 'po'
