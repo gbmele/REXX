@@ -272,6 +272,6 @@ dateDiff: procedure
     parse arg startDate, endDate
     startDays = date('B', fixdate(startDate), 'S')
     endDays = date('B', fixdate(endDate), 'S')
-    return endDays - startDays
+return endDays - startDays
 
 
