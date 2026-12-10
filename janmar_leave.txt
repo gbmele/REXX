@@ -31,9 +31,9 @@ Moussa	Karim	Karim Moussa	46794	Annual Leave	Annual Leave	11/01/2027	11/01/2027	
 Primrose	Ruth	Ruth Primrose	21703	Annual Leave	Annual Leave	11/01/2027	17/01/2027	30:00	30	7	Approved	Emergency Department	MH Emergency (SMS)  (3)	-		-		119 Days 5 Hrs	14/09/2026	"Woodward, Erin (50248)"	-
 Bridgart	Teresa	Teresa Bridgart	53686	Annual Leave	Annual Leave	9/01/2027	15/01/2027	30:00	30	7	Approved	Emergency Department	Multiple	-		-		40 Days 17 Hrs	29/11/2026	"Liu, Anita (40917)"	-
 Lew	Martin	MARTIN Lew	11981	Annual Leave	Annual Leave	6/01/2027	6/01/2027	00:00	0	1	Approved	Emergency Department	MH Emergency (SMS)  (3)	-		-		123 Days 14 Hrs	4/09/2026	"Woodward, Erin (50248)"	-
-Rosengarten	Andrew	Andrew Rosengarten	27323	Unknown	Leave Pending Payroll Approval	4/01/2027	30/04/2027	180:00	180	117	Approved	Emergency Department	MH Emergency (SMS)  (3)	-		-		-		"Adhikari Bista, Sabi (60777)"	-
 Clarke	Lewis	Lewis Clarke	47088	Unknown	Leave Pending Payroll Approval	4/01/2027	24/01/2027	60:00	60	21	Approved	Multiple	Multiple	-		-		-		"Lim, Lucas (82120)"	-
 Dowling	Susan	Sue Dowling	25847	Annual Leave	Annual Leave	4/01/2027	10/01/2027	00:00	0	7	Approved	Emergency Department	MH Emergency (SMS)  (3)	-		-		432 Days 9 Hrs	28/10/2025	"Land, Benjamin (54032)"	-
+Rosengarten	Andrew	Andrew Rosengarten	27323	Unknown	Leave Pending Payroll Approval	4/01/2027	30/04/2027	180:00	180	118	Approved	Emergency Department	MH Emergency (SMS)  (3)	-		-		-		"Adhikari Bista, Sabi (60777)"	-
 Lowman	David	David Lowman	42837	Annual Leave	Annual Leave	28/12/2026	10/01/2027	00:00	0	14	Approved	Emergency Department	MH Emergency (SMS)  (3)	-		-	can I please not work weekend of boxing day. We take the caravan down that day.	425 Days 15 Hrs	28/10/2025	"Land, Benjamin (54032)"	-
 Kapitan	Sadhna	Sadhna Kapitan	40421	Annual Leave	Annual Leave	28/12/2026	17/01/2027	48:00	48	21	Approved	Emergency Department	MH Emergency (SMS)  (3)	-		-		345 Days 19 Hrs	16/01/2026	"Land, Benjamin (54032)"	-
 Mele	Gregory	GREGORY Mele	11148	Annual Leave	Annual Leave	28/12/2026	10/01/2027	40:00	40	14	Approved	Emergency Department	MH Emergency (SMS)  (3)	-		-		104 Days 12 Hrs	14/09/2026	"Gunn, Robyn (40168)"	-
