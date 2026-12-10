@@ -1,3 +1,4 @@
+/*cdf*/
 tab = '09'x
 leaveFile = 'octjan_leave.txt'
 dayOne = '26/10/2026'
