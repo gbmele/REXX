@@ -14,7 +14,6 @@ Nathan	Gregory	Gregory Nathan	17997	Annual Leave	Annual Leave	8/02/2027	15/02/20
 Lowman	David	David Lowman	42837	Annual Leave	Annual Leave	8/02/2027	14/02/2027	40:00	40	7	Approved	Emergency Department	MH Emergency (SMS)  (3)	-		-		-		"Mele, GREGORY (11148)"	-
 Lew	Martin	MARTIN Lew	11981	Annual Leave	Annual Leave	3/02/2027	3/02/2027	10:00	10	1	Approved	Emergency Department	MH Emergency (SMS)  (3)	-		-		67 Days 16 Hrs	27/11/2026	"Mele, GREGORY (11148)"	-
 Lowman	David	David Lowman	42837	Study Leave	Conference Leave	1/02/2027	7/02/2027	40:00	40	7	Approved	Emergency Department	MH Emergency (SMS)  (3)	-		-	"Conference runs from 1-5 FEb in Maui Hawaii. 
-I would then like to take the following week as annual leave and utilise the travel time form the conference."	62 Days 10 Hrs	30/11/2026	"Mele, GREGORY (11148)"	-
 Hezekiah	Damien	Damien Hezekiah	46478	Annual Leave	Annual Leave	1/02/2027	28/02/2027	80:00	80	28	Approved	Emergency Department	MH Emergency (SMS)  (3)	-		-		63 Days 11 Hrs	29/11/2026	"Mele, GREGORY (11148)"	-
 Knight	Chris	Chris Knight	27601	Study Leave	Conference Leave	1/02/2027	5/02/2027	30:00	30	5	Approved	Emergency Department	MH Emergency (SMS)  (3)	-		-		63 Days 15 Hrs	29/11/2026	"Mele, GREGORY (11148)"	-
 Bridgford	Lindsay	LINDSAY Bridgford	22958	Unknown	Leave Pending Payroll Approval	1/02/2027	28/03/2027	120:00	120	56	Approved	Emergency Department	MH Emergency (SMS)  (3)	-		-		-		"Adhikari Bista, Sabi (60777)"	-
