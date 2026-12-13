@@ -1,4 +1,5 @@
 % DAILY REQUIREMENTS    WHEN ROSTER[doc,day,shift] NOT FULLY DONE THE REQUIREMENTS <=1
+% at line
 include "globals.mzn" ;             
 include "ALLOCATIONS.mzn" ;       
 include "ALLOCATIONS_MH.mzn" ;       
@@ -61,26 +62,20 @@ constraint forall(d in docs, day in 1..DAYS)(
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%    
 
-% DAILY REQUIREMENTS    
+% DAILY REQUIREMENTS    % DAILY REQUIREMENTS    WHEN ROSTER[doc,day,shift] NOT FULLY DONE THE REQUIREMENTS <=1
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%    
 
 constraint forall(day in 1..DAYS)(    
-
 sum(d in docs)(bool2int(ssu[d,day])) = 1    
-
 );    
 
 constraint forall(day in 1..DAYS)(    
-
 sum(d in docs)(bool2int(inc[d,day])) = 1    
-
 );    
 
 constraint forall(day in 1..DAYS)(    
-
-sum(d in docs)(bool2int(occ[d,day])) = 1    
-
+sum(d in docs)(bool2int(occ[d,day])) = 1  
 );    
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%    
