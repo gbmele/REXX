@@ -1,3 +1,4 @@
+% DAILY REQUIREMENTS    WHEN ROSTER[doc,day,shift] NOT FULLY DONE THE REQUIREMENTS <=1
 include "globals.mzn" ;             
 include "ALLOCATIONS.mzn" ;       
 include "ALLOCATIONS_MH.mzn" ;       
