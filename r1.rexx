@@ -9,11 +9,12 @@ do i = 1 to 10 by 2
     say "x" sp i tab tab i*2   
 end
 
-/*INIT*/
+INIT:
 parse arg /*from commandline*/ dayone daylast csvfile leavefile
 
 /*commandline arguments*/
 /* dayone    in form of  26/10/2026 */
+/* daylast   in form of  26/10/2026 */
 /* csvFile   assigned file from optima tab delimited*/
 /* leavefile leave download from opitma  tab delimited  */ 
 
@@ -21,10 +22,6 @@ if translate(dayone) = 'HELP' then do
     say 'Usage: rexx r1.rexx DAYONE dd/mm/yyyy last day dd/mm/yyyy ASSIGNMENTS_FILE tabdelim LEAVE_FILE tabdelim'
     exit 0
 end
-/*
-call validateDate dayone, 'start date'
-call validateDate daylast, 'end date'
-*/
 
 
 ROSTERDAYS = datediff(dayone, daylast) + 1
